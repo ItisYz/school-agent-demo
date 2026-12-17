@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+.tmp/
+
+# 环境变量（不要提交真实密钥）
+.env
+.env.local
+
+# 运行时数据
+data/school_agent.db
+data/school_agent.db-*
+data/chroma/
+data/uploads/*
+!data/uploads/.gitkeep
+
+# 日志与 IDE
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

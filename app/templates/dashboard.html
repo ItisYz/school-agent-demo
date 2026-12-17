@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="知校 · 校园资料管理 Agent 工作台">
+  <title>工作台 · {{ app_name }}</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <script>window.__BOOTSTRAP__ = {{ bootstrap_json | safe }};</script>
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#view">跳到主要内容</a>
+
+  <div class="app-shell" id="app">
+    <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="关闭导航"></button>
+
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4.5 27 10v12L16 27.5 5 22V10L16 4.5Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M10.5 14.5 16 11.5l5.5 3v4L16 21.5l-5.5-3v-4Z" fill="currentColor" opacity=".92"/>
+            <path d="M16 11.5v10" stroke="#0b1b2b" stroke-width="1.4"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>知校</strong>
+          <small>Campus Agent</small>
+        </span>
+        <span class="brand-version" title="Demo 版本">Demo</span>
+      </div>
+
+      <div class="sidebar-role" id="sidebarRole"></div>
+
+      <div class="nav-caption">工作台</div>
+      <nav class="nav" id="nav" aria-label="功能导航"></nav>
+
+      <div class="sidebar-tip" id="sidebarTip">
+        <span class="tip-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+        </span>
+        <div>
+          <strong>问问 AI 助手</strong>
+          <p>课表、考试、校规，都能用一句话问。</p>
+          <button type="button" class="tip-link" data-nav="chat">打开助手</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-mini" id="sidebarUser"></div>
+        <button type="button" class="logout-icon-btn" id="logoutBtn" aria-label="退出登录" title="退出登录">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="打开导航">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1 id="pageTitle">学习概览</h1>
+          <p id="pageSubtitle">你的课程、考试与作业动态</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="status-chip" id="agentMode" title="智能助手运行模式">
+            <span class="status-dot"></span>
+            <span class="status-text">检测中…</span>
+          </span>
+          <span class="date-chip" id="todayLabel"></span>
+        </div>
+      </header>
+
+      <main class="view" id="view" tabindex="-1">
+        <div class="view-loading" aria-label="加载中">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+            <div class="skeleton skeleton-card"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-root" id="toastRoot" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="confirm-dialog" id="confirmDialog">
+    <form method="dialog">
+      <div class="confirm-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.8 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.8a2 2 0 0 0-3.4 0Z"/></svg>
+      </div>
+      <h2 id="confirmTitle">确认操作</h2>
+      <p id="confirmText"></p>
+      <div class="confirm-actions">
+        <button type="submit" class="btn btn-ghost" value="cancel">取消</button>
+        <button type="submit" class="btn btn-danger" value="confirm" id="confirmOk">确认删除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">此工作台需要启用 JavaScript。请启用后刷新页面。</div>
+  </noscript>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
